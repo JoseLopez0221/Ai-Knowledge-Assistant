@@ -1,0 +1,156 @@
+.app {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: #f6f5f3;
+}
+
+.main {
+  flex: 1;
+  overflow-y: auto;
+  min-width: 0;
+}
+
+.noteGrid {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.noteGridHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.gridTitle {
+  font-size: 20px;
+  font-weight: 500;
+  color: #1a1917;
+}
+
+.newNoteBtn {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 16px;
+  border-radius: 8px;
+  border: none;
+  background: #1a1917;
+  color: #fff;
+  cursor: pointer;
+}
+.newNoteBtn:hover { opacity: .85; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.noteCard {
+  position: relative;
+  background: #fff;
+  border: 1px solid #e5e3df;
+  border-radius: 12px;
+  padding: 1rem 1.125rem;
+  cursor: pointer;
+  transition: box-shadow .15s;
+}
+.noteCard:hover { box-shadow: 0 4px 12px rgba(0,0,0,.08); }
+
+.noteCardTitle {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1a1917;
+  margin-bottom: .4rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.noteCardPreview {
+  font-size: 12px;
+  color: #6b6966;
+  line-height: 1.55;
+  margin-bottom: .75rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.noteCardMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.tag {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: #eff6ff;
+  color: #2563eb;
+  margin-right: 4px;
+}
+
+.noteDate { font-size: 11px; color: #9a9895; }
+
+.deleteBtn {
+  position: absolute;
+  top: 8px; right: 8px;
+  width: 22px; height: 22px;
+  border: none; background: transparent;
+  color: #ccc; font-size: 12px;
+  cursor: pointer; border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity .15s;
+}
+.noteCard:hover .deleteBtn { opacity: 1; }
+.deleteBtn:hover { background: #fef2f2; color: #dc2626; }
+
+.empty {
+  text-align: center;
+  padding: 4rem 1rem;
+  color: #9a9895;
+}
+.empty p { margin-bottom: 1rem; }
+.emptyBtn {
+  font-size: 13px; font-weight: 500; padding: 8px 20px;
+  border-radius: 8px; border: 1px solid #e5e3df;
+  background: #fff; color: #52504c; cursor: pointer;
+}
+
+.modalOverlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,.4);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 100; padding: 1rem;
+}
+
+.modal {
+  background: #fff; border-radius: 16px;
+  padding: 2rem; max-width: 440px; width: 100%;
+}
+
+.modalTitle { font-size: 18px; font-weight: 500; margin-bottom: .75rem; }
+.modalDesc { font-size: 13px; color: #52504c; line-height: 1.6; margin-bottom: 1.25rem; }
+.modalDesc a { color: #2563eb; }
+
+.modalInput {
+  width: 100%; padding: 10px 12px;
+  border: 1px solid #e5e3df; border-radius: 8px;
+  font-size: 13px; font-family: monospace;
+  margin-bottom: 1rem;
+}
+.modalInput:focus { outline: none; border-color: #2563eb; }
+
+.modalBtn {
+  width: 100%; padding: 10px;
+  border: none; border-radius: 8px;
+  background: #1a1917; color: #fff;
+  font-size: 14px; font-weight: 500; cursor: pointer;
+}
+.modalBtn:disabled { opacity: .4; cursor: not-allowed; }
+.modalBtn:not(:disabled):hover { opacity: .88; }
